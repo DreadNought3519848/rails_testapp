@@ -1,0 +1,17 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Tasks" %>
+
+<h1>Tasks</h1>
+
+<% @tasks.each do |task| %>
+  <p>
+    <strong>Title:</strong> <%= task.title %> |
+    <strong>Status:</strong> <%= task.done ? "✅ Done" : "❌ Not done" %>
+    <%= link_to "Show", task %> |
+    <%= link_to "Edit", edit_task_path(task) %> |
+    <%= link_to "Destroy", task, method: :delete, data: { confirm: "Are you sure?" } %>
+  </p>
+<% end %>
+
+<%= link_to "New Task", new_task_path %>
